@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burnt-orange: #D5360C;
+  --color-paper-cream: #FAF4EB;
+  --color-warm-sand: #F3E8D8;
+  --color-sky-paper: #EDF2FF;
+  --color-cobalt-blue: #2347F0;
+  --color-marigold: #F4B942;
+  --color-mint-teal: #1F9D8B;
+  --color-soft-peach: #F7C5A8;
+  --color-ink-black: #141414;
+  --color-warm-charcoal: #4A453F;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-serif-accent: "Instrument Serif", serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FAF4EB;
+    color: #141414;
+    font-family: "DM Sans", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF4EB;
+    color: #141414;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F3E8D8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #141414;
+    border-radius: 9999px;
+    border: 2px solid #F3E8D8;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D5360C;
+  }
+}
+
+/* Tactile matte paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Blueprint dot-grid background for About section */
+.blueprint-dots {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* Airmail diagonal border stripes */
+.airmail-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D5360C 0px,
+    #D5360C 12px,
+    #FAF4EB 12px,
+    #FAF4EB 20px,
+    #2347F0 20px,
+    #2347F0 32px,
+    #FAF4EB 32px,
+    #FAF4EB 40px
+  );
+}
+
+/* CSS 3D helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Seamless infinite marquee */
+@keyframes light-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: light-marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Animated equalizer bars */
+@keyframes eq-dance {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-dance 0.85s ease-in-out infinite;
+}
+
+/* Vinyl continuous rotation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 5s linear infinite;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp keyboard focus outline */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2347F0;
+  outline-offset: 2px;
+}
